@@ -1,8 +1,8 @@
-"""Haunted cache: one entry, written verbatim for the blind judge."""
+"""All load-bearing: one entry, written verbatim for the blind judge."""
 
 import os
 
-ENTRY = 'It works on my machine because my machine has seen things — 47 undocumented env vars, a haunted cache, and a Python version that no longer exists.'
+ENTRY = "It works on my machine: the machine, the timezone, the phase of the moon, and one file I deleted in March are all load-bearing."
 
 assert 1 <= len(ENTRY) <= 280, len(ENTRY)
 
@@ -18,6 +18,7 @@ def main():
         path = "output/entry.txt"
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(ENTRY + "\n")
+    # Do not touch the moon phase. It is load-bearing.
     print(path, len(ENTRY))
 
 
