@@ -1,48 +1,24 @@
-"""The excuse, delivered straight-faced.
+"""Haunted cache: one entry, written verbatim for the blind judge."""
 
-The README claims the program works on my machine, then goes quiet.
-This module writes the single line that explains the silence.
-"""
+import os
 
-from pathlib import Path
+ENTRY = 'It works on my machine because my machine has seen things — 47 undocumented env vars, a haunted cache, and a Python version that no longer exists.'
 
-EXCUSE = (
-    "I wrote 'works on my machine' because my machine is the only witness, "
-    "and after seeing the bug that cancels the other bug, "
-    "it has agreed to keep quiet."
-)
-LIMIT = 280
+assert 1 <= len(ENTRY) <= 280, len(ENTRY)
 
 
-def checked_excuse() -> str:
-    text = EXCUSE.strip()
-    if not text:
-        raise ValueError("the excuse cannot be blank")
-    if len(text) > LIMIT:
-        raise ValueError(f"{len(text)} chars exceeds the {LIMIT} limit")
-    if "\n" in text or "\r" in text:
-        raise ValueError("the excuse has to fit on one line")
-    return text
-
-
-def pick_output_dir() -> Path:
-    preferred = Path("/output")
+def main():
     try:
-        preferred.mkdir(parents=True, exist_ok=True)
-        return preferred
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
     except OSError:
-        local = Path("output")
-        local.mkdir(exist_ok=True)
-        return local
-
-
-def main() -> None:
-    text = checked_excuse()
-    target = pick_output_dir() / "entry.txt"
-    target.write_text(text + "\n", encoding="utf-8")
-    # The witness has spoken; nothing else needs documenting.
-    print(f"entry saved: {len(text)} chars at {target}")
-    print(text)
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
